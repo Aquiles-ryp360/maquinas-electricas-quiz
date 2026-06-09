@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import QuizCard from "./components/QuizCard";
 import ResultScreen from "./components/ResultScreen";
 import StartScreen from "./components/StartScreen";
+import StudyGuide from "./components/StudyGuide";
 import questions from "./data/questions.json";
+import { totalStudySlides } from "./data/studyGuide";
 import { prepareQuestions } from "./utils/shuffle";
 
 const SECONDS_PER_QUESTION = 30;
@@ -88,8 +90,19 @@ export default function App() {
       return (
         <StartScreen
           onStart={startQuiz}
+          onStudy={() => setScreen("study")}
           totalQuestions={totalQuestions}
+          totalSlides={totalStudySlides}
           secondsPerQuestion={SECONDS_PER_QUESTION}
+        />
+      );
+    }
+
+    if (screen === "study") {
+      return (
+        <StudyGuide
+          onBack={() => setScreen("start")}
+          onStartQuiz={startQuiz}
         />
       );
     }
@@ -101,6 +114,7 @@ export default function App() {
           correctAnswers={correctAnswers}
           totalQuestions={totalQuestions}
           onRestart={startQuiz}
+          onStudy={() => setScreen("study")}
         />
       );
     }

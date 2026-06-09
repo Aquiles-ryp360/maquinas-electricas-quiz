@@ -8,9 +8,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:questions && vite build",
+    "build": "npm run validate:questions && npm run validate:guide && vite build",
     "preview": "vite preview",
-    "validate:questions": "node scripts/validate-questions.mjs"
+    "validate:questions": "node scripts/validate-questions.mjs",
+    "validate:guide": "node scripts/validate-study-guide.mjs"
   },
   "dependencies": {
     "react": "19.2.7",

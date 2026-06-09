@@ -6,7 +6,7 @@ function getResultMessage(percentage) {
   return "Conviene repasar las diapositivas";
 }
 
-export default function ResultScreen({ score, correctAnswers, totalQuestions, onRestart }) {
+export default function ResultScreen({ score, correctAnswers, totalQuestions, onRestart, onStudy }) {
   const percentage = Math.round((correctAnswers / totalQuestions) * 100);
   const circumference = 2 * Math.PI * 52;
   const dashOffset = circumference - (percentage / 100) * circumference;
@@ -51,6 +51,9 @@ export default function ResultScreen({ score, correctAnswers, totalQuestions, on
         <button className="primary-button" type="button" onClick={onRestart}>
           Jugar de nuevo
           <span aria-hidden="true">↻</span>
+        </button>
+        <button className="secondary-button" type="button" onClick={onStudy}>
+          Volver a la guía de estudio
         </button>
       </section>
     </main>

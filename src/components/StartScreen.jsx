@@ -1,4 +1,4 @@
-export default function StartScreen({ onStart, totalQuestions, secondsPerQuestion }) {
+export default function StartScreen({ onStudy, onStart, totalQuestions, totalSlides, secondsPerQuestion }) {
   return (
     <main className="screen start-screen">
       <section className="hero-card">
@@ -8,18 +8,18 @@ export default function StartScreen({ onStart, totalQuestions, secondsPerQuestio
         <p className="eyebrow">Máquinas Eléctricas II</p>
         <h1>ElectroQuiz</h1>
         <p className="hero-copy">
-          Pon a prueba tus conocimientos de máquinas de corriente continua,
-          máquinas síncronas, control, potencia y estabilidad.
+          Estudia cada diapositiva con explicaciones en español y luego pon a
+          prueba tus conocimientos con el cuestionario completo.
         </p>
 
         <div className="quiz-facts" aria-label="Características del cuestionario">
           <div>
-            <strong>{totalQuestions}</strong>
-            <span>preguntas</span>
+            <strong>{totalSlides}</strong>
+            <span>diapositivas guiadas</span>
           </div>
           <div>
-            <strong>4</strong>
-            <span>alternativas</span>
+            <strong>{totalQuestions}</strong>
+            <span>preguntas</span>
           </div>
           <div>
             <strong>{secondsPerQuestion}s</strong>
@@ -27,13 +27,17 @@ export default function StartScreen({ onStart, totalQuestions, secondsPerQuestio
           </div>
         </div>
 
-        <button className="primary-button" type="button" onClick={onStart}>
-          Iniciar cuestionario
+        <button className="primary-button" type="button" onClick={onStudy}>
+          Empezar guía de estudio
           <span aria-hidden="true">→</span>
         </button>
 
+        <button className="secondary-button" type="button" onClick={onStart}>
+          Ir directamente al cuestionario
+        </button>
+
         <p className="start-note">
-          Las preguntas y alternativas cambian de orden en cada intento.
+          Tu avance de estudio se guarda en este navegador.
         </p>
       </section>
     </main>

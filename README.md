@@ -1,9 +1,12 @@
 # ElectroQuiz: Máquinas Eléctricas II
 
-Aplicación web responsive tipo Kahoot con 100 preguntas en español sobre máquinas de corriente continua y máquinas síncronas. El contenido se construyó a partir de los 16 PDF `aula02` a `aula17` disponibles en la raíz del proyecto.
+Aplicación web responsive con una guía de estudio detallada y un cuestionario tipo Kahoot sobre máquinas de corriente continua y máquinas síncronas. El contenido se construyó a partir de los 16 PDF `aula02` a `aula17` disponibles en la raíz del proyecto.
 
 ## Contenido
 
+- Guía en español de las 303 diapositivas, organizada por aula.
+- Buscador, enlaces a la página original del PDF y progreso de estudio guardado localmente.
+- Flujo recomendado: estudiar primero y responder después.
 - 85 preguntas trazables a un PDF y una diapositiva.
 - 15 preguntas de cultura general del curso.
 - Cuatro alternativas y una respuesta correcta por pregunta.
@@ -33,14 +36,16 @@ Vite mostrará una URL local, normalmente `http://localhost:5173`.
 
 ```bash
 npm run validate:questions
+npm run validate:guide
 ```
 
-El validador comprueba:
+Los validadores comprueban:
 
 - 100 preguntas exactas.
 - 85 preguntas de diapositivas y 15 generales.
 - Cobertura de las 16 aulas.
 - IDs únicos, cuatro alternativas, índice de respuesta válido y ausencia de enunciados duplicados.
+- 16 aulas, 303 explicaciones y correspondencia exacta con el número de páginas de cada PDF.
 
 ## Build de producción
 
