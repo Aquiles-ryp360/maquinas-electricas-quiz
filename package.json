@@ -11,9 +11,11 @@
     "build": "npm run validate:questions && npm run validate:guide && vite build",
     "preview": "vite preview",
     "validate:questions": "node scripts/validate-questions.mjs",
-    "validate:guide": "node scripts/validate-study-guide.mjs"
+    "validate:guide": "node scripts/validate-study-guide.mjs",
+    "generate:translated-pdfs": "node scripts/generate-translated-pdfs.mjs"
   },
   "dependencies": {
+    "katex": "^0.16.22",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },

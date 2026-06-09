@@ -450,4 +450,63 @@ export const studyGuide = [
   }
 ];
 
+const formulasBySlide = {
+  "aula02-4": String.raw`e = B\,l\,v \qquad F = B\,I\,l`,
+  "aula03-11": String.raw`\theta_e = \frac{p}{2}\,\theta_m`,
+  "aula03-14": String.raw`e_{\text{espira}} = 2B\,l\,v`,
+  "aula03-15": String.raw`E_a = K_a\,\Phi\,\omega_m`,
+  "aula03-16": String.raw`F_{\text{conductor}} = B\,l\,\frac{I_a}{a}`,
+  "aula03-17": String.raw`T = K_a\,\Phi\,I_a`,
+  "aula03-18": String.raw`E_a I_a = T\omega_m`,
+  "aula03-19": String.raw`\Phi = \frac{\mathcal{F}}{\mathcal{R}} = \frac{N_f I_f}{\mathcal{R}}`,
+  "aula04-5": String.raw`V_t = E_a - R_a I_a`,
+  "aula04-11": String.raw`E_a \uparrow \Rightarrow I_f \uparrow \Rightarrow \Phi \uparrow \Rightarrow E_a \uparrow`,
+  "aula04-22": String.raw`K_a\Phi = \frac{E_a}{\omega_m}`,
+  "aula04-23": String.raw`I_a = \frac{E_a}{R_a + R_L} \qquad T = K_a\Phi I_a`,
+  "aula05-9": String.raw`E_a = K_a\omega_m\left(\Phi_{sh} \pm \Phi_{se} - \Phi_{RA}\right)`,
+  "aula05-13": String.raw`I_f = I_a = I_L`,
+  "aula06-2": String.raw`V_t = E_a + R_a I_a \qquad E_a=K_a\Phi\omega_m \qquad T=K_a\Phi I_a`,
+  "aula06-3": String.raw`\eta = \frac{P_{\text{salida}}}{P_{\text{entrada}}}\times 100\%`,
+  "aula06-7": String.raw`\omega_m \approx \frac{V_t}{K_a\Phi}-\frac{R_a}{(K_a\Phi)^2}T`,
+  "aula06-9": String.raw`\omega_m \propto V_t \quad (\Phi=\text{constante})`,
+  "aula06-10": String.raw`\omega_m \propto \frac{1}{\Phi}`,
+  "aula07-2": String.raw`\Phi \propto I_a \quad\Rightarrow\quad T=K_a\Phi I_a\propto I_a^2`,
+  "aula07-6": String.raw`I_{a,0}=\frac{V_t}{R_a+R_{ext}} \qquad (E_a=0)`,
+  "aula08-5": String.raw`V_a = \alpha V_{dc} \qquad 0\leq\alpha\leq1`,
+  "aula08-6": String.raw`V_d=\frac{2\sqrt{2}V}{\pi}\cos\alpha`,
+  "aula09-3": String.raw`V_f=R_f I_f+L_f\frac{dI_f}{dt} \qquad T_f=\frac{L_f}{R_f}`,
+  "aula09-6": String.raw`J\frac{d\omega_m}{dt}+B\omega_m+T_L=T_e`,
+  "aula10-5": String.raw`E_{a,800}=E_{a,1200}\frac{800}{1200}=76\ \mathrm{V}`,
+  "aula10-13": String.raw`I_{a,0}=\frac{100}{0.1}=1000\ \mathrm{A}`,
+  "aula11-8": String.raw`n_s=\frac{120f}{p}`,
+  "aula11-18": String.raw`\left|F_{abc}\right|=\frac{3}{2}F_{\max}`,
+  "aula11-23": String.raw`n_s=\frac{120f}{p}\ \mathrm{rpm}`,
+  "aula11-24": String.raw`F(\theta,t)=\frac{3}{2}NI_m\cos(\omega t-\theta)`,
+  "aula11-29": String.raw`\lambda_a=N\Phi_p\cos\omega t \qquad e_a=-\frac{d\lambda_a}{dt}`,
+  "aula11-30": String.raw`E_{\mathrm{rms}}=4.44\,fN\Phi_p`,
+  "aula11-31": String.raw`E_{\mathrm{rms}}=4.44\,fN_{ph}\Phi_p k_p k_w`,
+  "aula12-9": String.raw`\underline{E}_f=\underline{V}_t+(R_a+jX_s)\underline{I}_a`,
+  "aula12-12": String.raw`Z_s=\frac{E_{oc}}{I_{sc}} \qquad X_s=\sqrt{Z_s^2-R_a^2}`,
+  "aula13-5": String.raw`P=\frac{3V_tE_f}{X_s}\sin\delta \qquad Q=\frac{3V_tE_f}{X_s}\cos\delta-\frac{3V_t^2}{X_s}`,
+  "aula13-11": String.raw`P=\frac{3V_tE_f}{X_d}\sin\delta+\frac{3V_t^2(X_d-X_q)}{2X_dX_q}\sin 2\delta`,
+  "aula14-2": String.raw`P^2+\left(Q+\frac{3V_t^2}{X_s}\right)^2=\left(\frac{3V_tE_f}{X_s}\right)^2`,
+  "aula15-6": String.raw`\Delta f=-R\,\Delta P`,
+  "aula15-14": String.raw`\eta=\frac{P_{\text{salida}}}{P_{\text{entrada}}}\times100\%`,
+  "aula16-2": String.raw`n_s=\frac{120f}{p} \qquad \frac{V}{f}\approx\text{constante}`,
+  "aula16-5": String.raw`V_s=2\tau_p f`,
+  "aula16-8": String.raw`T_e=\frac{1}{2}i^2\frac{dL(\theta)}{d\theta}`,
+  "aula17-17": String.raw`X_d''<X_d'<X_d`,
+  "aula17-21": String.raw`i_{dc}(t)=I_{dc,0}e^{-t/\tau} \qquad \tau=\frac{L}{R}`,
+  "aula17-23": String.raw`P_e=P_{\max}\sin\delta`,
+  "aula17-26": String.raw`A_{\text{aceleración}}=A_{\text{desaceleración}}`
+};
+
+for (const aula of studyGuide) {
+  aula.originalPdf = aula.pdf;
+  aula.translatedPdf = `/pdfs-es/${aula.id}-es.pdf`;
+  aula.slides.forEach((item, index) => {
+    item.formula = formulasBySlide[`${aula.id}-${index + 1}`] ?? "";
+  });
+}
+
 export const totalStudySlides = studyGuide.reduce((total, aula) => total + aula.slides.length, 0);

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { studyGuide, totalStudySlides } from "../data/studyGuide";
+import Formula from "./Formula";
 
 const STORAGE_KEY = "electroquiz-studied-slides";
 
@@ -111,14 +112,24 @@ export default function StudyGuide({ onBack, onStartQuiz }) {
               <h1>{selectedAula.title}</h1>
               <p>{selectedAula.overview}</p>
             </div>
-            <a
-              className="pdf-button"
-              href={`${selectedAula.pdf}#page=1`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Abrir PDF original ↗
-            </a>
+            <div className="pdf-links">
+              <a
+                className="pdf-button"
+                href={`${selectedAula.translatedPdf}#page=1`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Abrir PDF en español ↗
+              </a>
+              <a
+                className="original-pdf-link"
+                href={`${selectedAula.originalPdf}#page=1`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Ver original
+              </a>
+            </div>
           </div>
 
           <div className="study-tools">
@@ -156,6 +167,7 @@ export default function StudyGuide({ onBack, onStartQuiz }) {
                   <div className="slide-explanation">
                     <h2>{item.title}</h2>
                     <p>{item.explanation}</p>
+                    <Formula latex={item.formula} />
                     {item.key && (
                       <div className="key-concept">
                         <strong>Clave</strong>
@@ -164,11 +176,11 @@ export default function StudyGuide({ onBack, onStartQuiz }) {
                     )}
                     <div className="slide-actions">
                       <a
-                        href={`${selectedAula.pdf}#page=${slideNumber}`}
+                        href={`${selectedAula.translatedPdf}#page=${slideNumber}`}
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Ver diapositiva ↗
+                        Ver diapo traducida ↗
                       </a>
                       <button type="button" onClick={() => toggleStudied(slideId)}>
                         {isStudied ? "✓ Estudiada" : "Marcar como estudiada"}

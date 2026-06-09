@@ -1,13 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import QuizCard from "./components/QuizCard";
 import ResultScreen from "./components/ResultScreen";
 import StartScreen from "./components/StartScreen";
-import StudyGuide from "./components/StudyGuide";
 import questions from "./data/questions.json";
-import { totalStudySlides } from "./data/studyGuide";
 import { prepareQuestions } from "./utils/shuffle";
 
 const SECONDS_PER_QUESTION = 30;
+const TOTAL_STUDY_SLIDES = 303;
+const StudyGuide = lazy(() => import("./components/StudyGuide"));
 
 export default function App() {
   const [screen, setScreen] = useState("start");
@@ -92,7 +92,7 @@ export default function App() {
           onStart={startQuiz}
           onStudy={() => setScreen("study")}
           totalQuestions={totalQuestions}
-          totalSlides={totalStudySlides}
+          totalSlides={TOTAL_STUDY_SLIDES}
           secondsPerQuestion={SECONDS_PER_QUESTION}
         />
       );
@@ -100,10 +100,12 @@ export default function App() {
 
     if (screen === "study") {
       return (
-        <StudyGuide
-          onBack={() => setScreen("start")}
-          onStartQuiz={startQuiz}
-        />
+        <Suspense fallback={<div className="guide-loading">Cargando guía de estudio...</div>}>
+          <StudyGuide
+            onBack={() => setScreen("start")}
+            onStartQuiz={startQuiz}
+          />
+        </Suspense>
       );
     }
 

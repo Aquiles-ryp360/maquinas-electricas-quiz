@@ -1,4 +1,5 @@
 import { access } from "node:fs/promises";
+import katex from "katex";
 import { studyGuide, totalStudySlides } from "../src/data/studyGuide.js";
 
 const expectedSlides = {
@@ -42,11 +43,28 @@ for (const aula of studyGuide) {
   } catch {
     errors.push(`${aula.id}: no se encontró el PDF público.`);
   }
+
+  try {
+    await access(new URL(`../public/pdfs-es/${aula.id}-es.pdf`, import.meta.url));
+  } catch {
+    errors.push(`${aula.id}: no se encontró el PDF traducido y rediseñado.`);
+  }
 }
+
+const formulas = studyGuide.flatMap((aula) => aula.slides.map((item) => item.formula)).filter(Boolean);
+if (formulas.length < 35) errors.push(`Se esperaban al menos 35 fórmulas LaTeX y hay ${formulas.length}.`);
+
+formulas.forEach((formula, index) => {
+  try {
+    katex.renderToString(formula, { throwOnError: true, strict: false });
+  } catch (error) {
+    errors.push(`Fórmula LaTeX ${index + 1} inválida: ${error.message}`);
+  }
+});
 
 if (errors.length) {
   console.error("Validación de guía fallida:\n- " + errors.join("\n- "));
   process.exit(1);
 }
 
-console.log(`Guía válida: ${studyGuide.length} aulas y ${totalStudySlides} diapositivas explicadas.`);
+console.log(`Guía válida: ${studyGuide.length} aulas, ${totalStudySlides} diapositivas y ${formulas.length} fórmulas LaTeX.`);

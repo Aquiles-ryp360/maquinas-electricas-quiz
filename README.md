@@ -5,7 +5,9 @@ Aplicación web responsive con una guía de estudio detallada y un cuestionario 
 ## Contenido
 
 - Guía en español de las 303 diapositivas, organizada por aula.
-- Buscador, enlaces a la página original del PDF y progreso de estudio guardado localmente.
+- 16 PDF traducidos y rediseñados en formato de presentación 16:9.
+- Ecuaciones principales renderizadas con tipografía matemática LaTeX mediante KaTeX.
+- Buscador, enlaces a los PDF en español y progreso de estudio guardado localmente.
 - Flujo recomendado: estudiar primero y responder después.
 - 85 preguntas trazables a un PDF y una diapositiva.
 - 15 preguntas de cultura general del curso.
@@ -37,6 +39,7 @@ Vite mostrará una URL local, normalmente `http://localhost:5173`.
 ```bash
 npm run validate:questions
 npm run validate:guide
+npm run generate:translated-pdfs
 ```
 
 Los validadores comprueban:
@@ -46,6 +49,9 @@ Los validadores comprueban:
 - Cobertura de las 16 aulas.
 - IDs únicos, cuatro alternativas, índice de respuesta válido y ausencia de enunciados duplicados.
 - 16 aulas, 303 explicaciones y correspondencia exacta con el número de páginas de cada PDF.
+- Existencia de los 16 PDF traducidos y validez de las fórmulas LaTeX.
+
+`npm run generate:translated-pdfs` regenera los PDF después de editar la guía. Requiere Chromium instalado; los archivos generados ya están incluidos en `public/pdfs-es` para el despliegue en Vercel.
 
 ## Build de producción
 
@@ -93,18 +99,23 @@ vercel --prod
 ```text
 src/
   components/
+    Formula.jsx
     QuizCard.jsx
     ResultScreen.jsx
     StartScreen.jsx
+    StudyGuide.jsx
   data/
     questions.json
+    studyGuide.js
   utils/
     shuffle.js
   App.jsx
   main.jsx
   styles.css
 scripts/
+  generate-translated-pdfs.mjs
   validate-questions.mjs
+  validate-study-guide.mjs
 docs/
   resumen-pdfs.md
 ```
